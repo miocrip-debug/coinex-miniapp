@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root { --tg-bg: var(--tg-theme-bg-color); --tg-text: var(--tg-theme-text-color); }
+        body { background: var(--tg-bg); color: var(--tg-text); font-family: sans-serif; padding: 20px; }
+        .card { background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; margin-bottom: 20px; }
+        select, input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; }
+        .btn { width: 100%; padding: 15px; border: none; border-radius: 10px; font-weight: bold; color: white; cursor: pointer; }
+        .buy { background: #0ecb81; }
+        .sell { background: #f6465d; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3>CoinEx Mini App</h3>
+        <select id="type">
+            <option value="SPOT">Spot Trading</option>
+            <option value="FUTURES">Perpetual Futures</option>
+        </select>
+        <input type="text" id="market" value="BTCUSDT">
+        <input type="number" id="amount" placeholder="Cantidad">
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <button class="btn buy" onclick="trade('buy')">LONG / BUY</button>
+        <button class="btn sell" onclick="trade('sell')">SHORT / SELL</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function trade(side) {
+            const data = {
+                type: document.getElementById('type').value,
+                market: document.getElementById('market').value,
+                amount: document.getElementById('amount').value,
+                side: side
+            };
+            // Enviamos los datos al bot
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
